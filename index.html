@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Frequency Checker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>Audio Frequency Checker</h1>
+      <p class="subtitle">Record 10 seconds of audio to analyze its frequency spectrum (up to 20 kHz).</p>
+    </header>
+
+    <main class="dashboard">
+      <!-- Control Panel -->
+      <section class="control-panel">
+        <div class="button-group">
+          <button id="record-btn" class="btn btn-record">Start Recording</button>
+          <button id="play-btn" class="btn btn-play" disabled>Play Recording</button>
+        </div>
+        <div class="status-container">
+          <span class="status-label">Status:</span>
+          <span id="status-text" class="status-val">Idle</span>
+          <span id="timer-text" class="timer-val hidden">10.0s</span>
+        </div>
+      </section>
+
+      <!-- Analysis Results Panel -->
+      <section id="results-panel" class="results-panel hidden">
+        <div class="metric-card metric-card-dominant">
+          <span class="metric-label">Dominant Frequency</span>
+          <span id="dominant-freq-text" class="metric-value">-- Hz</span>
+        </div>
+      </section>
+
+      <!-- Canvas / Visualizer Panel -->
+      <section class="visualizer-container">
+        <!-- Live Waveform Visualizer (Shown during recording) -->
+        <div id="live-visualizer-box" class="canvas-box">
+          <h3>Live Input Waveform</h3>
+          <canvas id="live-canvas" width="800" height="150"></canvas>
+        </div>
+
+        <!-- Frequency Spectrum Graph (Shown after recording) -->
+        <div id="spectrum-box" class="canvas-box hidden">
+          <h3>Frequency Spectrum Graph (20 Hz – 20,000 Hz)</h3>
+          <div class="canvas-wrapper">
+            <canvas id="spectrum-canvas" width="800" height="400"></canvas>
+            <div id="tooltip" class="tooltip hidden"></div>
+          </div>
+          <div class="graph-legend">
+            <span>X-Axis: Frequency (Hz, Logarithmic)</span>
+            <span>Y-Axis: Magnitude (dB, -90 to 0)</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+
+</html>
